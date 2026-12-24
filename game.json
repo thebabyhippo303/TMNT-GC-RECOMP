@@ -1,0 +1,26 @@
+{
+  "title": "Teenage Mutant Ninja Turtles",
+  "slug": "teenage-mutant-ninja-turtles-gtfea4",
+  "version": "0.1.0",
+  "android_package": "org.nimbusrecomp.teenagemutantninjaturtles",
+  "games": [
+    {
+      "id": "GTFEA4",
+      "title": "Teenage Mutant Ninja Turtles",
+      "console": "gc",
+      "main_dol_sha256": "4ee8c5edd8b542e2f5b58730f90f1eb5d9dd07ada43a7201db1db80d59850207",
+      "target_fps": 0,
+      "idle": "",
+      "lift": {
+        "folder": "lift",
+        "options": [
+          "--pipeline",
+          "chain",
+          "--opt",
+          "O2"
+        ],
+        "disc_files": []
+      }
+    }
+  ]
+}

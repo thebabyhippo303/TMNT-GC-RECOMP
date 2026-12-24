@@ -1,0 +1,27 @@
+<resources>
+  <string name="app_name" translatable="false">Teenage Mutant Ninja Turtles</string>
+  <string name="app_version" translatable="false">0.1.0</string>
+  <string name="app_title" translatable="false">Teenage Mutant Ninja Turtles</string>
+  <string name="app_slug" translatable="false">teenage-mutant-ninja-turtles-gtfea4</string>
+  <string-array name="game_ids" translatable="false">
+    <item>GTFEA4</item>
+  </string-array>
+  <string-array name="game_titles" translatable="false">
+    <item>Teenage Mutant Ninja Turtles</item>
+  </string-array>
+  <string-array name="game_dols" translatable="false">
+    <item>4ee8c5edd8b542e2f5b58730f90f1eb5d9dd07ada43a7201db1db80d59850207</item>
+  </string-array>
+  <string-array name="game_rels" translatable="false">
+    <item />
+  </string-array>
+  <string-array name="game_idles" translatable="false">
+    <item />
+  </string-array>
+  <string-array name="game_shader_seeds" translatable="false">
+    <item />
+  </string-array>
+  <integer-array name="game_fps" translatable="false">
+    <item>0</item>
+  </integer-array>
+</resources>

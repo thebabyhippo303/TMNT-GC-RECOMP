@@ -1,0 +1,23 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Teenage Mutant Ninja Turtles",
+  "system": "GameCube",
+  "type": "recomp",
+  "original": {
+    "region": "USA",
+    "serial": "GTFEA4"
+  },
+  "project": "Teenage Mutant Ninja Turtles (2003) Recomp",
+  "status": "in-progress",
+  "targets": [
+    "Linux",
+    "Windows",
+    "Android"
+  ],
+  "toolchain": [
+    "Nimbus Lifter",
+    "Kami-No-Shinden",
+    "Eye of Providence"
+  ],
+  "approach": "Ahead-of-time static recompilation of the game's PowerPC code to C with clean-room GPL-3.0 post-lift native kernels, a native host, and a Vulkan renderer"
+}
