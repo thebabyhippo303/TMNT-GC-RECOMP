@@ -6,6 +6,8 @@
 
 **Native static recompilation of *Teenage Mutant Ninja Turtles* (2003, GameCube, USA · `GTFEA4`) for Linux x86-64, Windows x64, and Android arm64**
 
+150-200+ FPS Intel arc integrated graphics. 90 on RP5
+
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
 [![Release: v0.1.0](https://img.shields.io/badge/Release-v0.1.0%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/tag/v0.1.0)
 [![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#quick-start)
