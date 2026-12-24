@@ -6,13 +6,13 @@
 
 `build.py` checks the game ID and `main.dol` before it uses a disc.
 
-## Finished programs, version 0.1.0
+## Finished programs, version 0.1.1
 
 | System | File | SHA-256 |
 | :--- | :--- | :--- |
-| Linux x86-64 | `teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run` | `4fa8c4a355f9b988582c0254a1d1d0397196f695a37271348c7dbf891601756b` |
-| Windows x64 | `teenage-mutant-ninja-turtles-gtfea4-windows-x86_64.exe` | `8f473eb0f4e6b13431d89291c6ae9aaecd60ff8060d2bef3693c12e0b92b3c46` |
-| Android arm64 | `teenage-mutant-ninja-turtles-gtfea4-android-arm64.apk` | `973c29b874c46f3fd1e5e5f3ac33f5880aeff65cf032c34a05a7cdf28ef1cf4d` |
+| Linux x86-64 | `teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run` | `dd077955b30361443d19200f68e49f95f70862625ae791cf182eedbca561d3f2` |
+| Windows x64 | `teenage-mutant-ninja-turtles-gtfea4-windows-x86_64.exe` | `cbb2f10b35e8649cbd6fcffbf67423fdbfbd9c405a2036be57c26895ab0a9fd6` |
+| Android arm64 | `teenage-mutant-ninja-turtles-gtfea4-android-arm64.apk` | `085430f1a0dd3f2c9b45a4e6332d7441cadb0a772f4ae5657233bd2b2e3a7078` |
 
 These record how the programs were made. They don't say how far the game has been played.
 
