@@ -67,7 +67,7 @@ Download the standalone launcher for your platform, open it, pick your legally d
 - **Three platforms out of the box:** standalone packages for **Linux x86-64**, **Windows x64**, and **Android arm64**.
 - **Measured performance:** **135 FPS mean (69 FPS 1% low, 0 slow seconds)** in 3D gameplay and **253–427 FPS** in menus on integrated Intel Arc graphics.
 - **Vulkan rendering (1×–6×):** Powered by [Eye of Providence `v0.1.21`](https://github.com/thebabyhippo303/eye-of-providence) with configurable internal resolution scaling, VSync, fullscreen, performance overlay (`F3`), and in-game menu (`F1`).
-- **Hand-written native kernels:** Clean-room GPL-3.0 fast paths for the CRI Sofdec movie decoder (~21× faster YCbCr → RGBA8 tile conversion, plus IDCT & block writers), 3-bone vertex skinning, matrix point transforms, shadow outline passes, reset/DVD poll loop, OS helpers, 26 `_savegpr`/`_restgpr` helpers, and `NIMBUS_OWN_DRAWS` + scope-exit draw lifting for the game's direct shadow draw headers.
+- **Hand-written native kernels:** Clean-room GPL-3.0 fast paths for the CRI Sofdec movie decoder (~21× faster YCbCr → RGBA8 tile conversion), reset/DVD poll loop, OS helpers, byte-copy loops, indirect dispatch, 26 `_savegpr`/`_restgpr` helpers, and `NIMBUS_OWN_DRAWS` + scope-exit draw lifting for the game's direct shadow draw headers. *(Note: the 7 Round 2 paired-single vector kernels — 3-bone skinning, matrix point transforms, shadow outlines, and movie IDCT/block writers — fell back to lifted code in the `v0.1.0`/`v0.1.1` release builds due to an MXCSR flush-mode check; that check is fixed on `main` in `lift/optimizations/` for source builds and future releases.)*
 - **Memory card timing fix (`Kami-No-Shinden 5edcd97`):** EXI memory card DMA transfers take realistic bus duration so saves load and save reliably past the memory card screen.
 - **Saves & save states:** Memory card saves and full-state save/load (`F5` / `F7` and `F1` menu).
 - **HD texture packs:** Load custom texture packs directly through the launcher.
@@ -84,7 +84,7 @@ Download the standalone launcher for your platform, open it, pick your legally d
 
 ## Post-Lift Kernel Optimizations
 
-The `v0.1.0` builds include two rounds of clean-room, GPL-3.0-licensed hand-written C fast-path kernels applied after the stock Nimbus Lifter translation pass (4 added headers and 46 patched files across movie decode, shadow outlines, 3-bone skinning, matrix transforms, 26 register save/restore helpers, OS/copy/poll-loop helpers, indirect dispatch, and `NIMBUS_OWN_DRAWS` shadow draw lifting).
+This repository includes two rounds of clean-room, GPL-3.0-licensed hand-written C fast-path kernels applied after the stock Nimbus Lifter translation pass (4 added headers and 46 patched files across movie decode, shadow outlines, 3-bone skinning, matrix transforms, 26 register save/restore helpers, OS/copy/poll-loop helpers, indirect dispatch, and `NIMBUS_OWN_DRAWS` shadow draw lifting). In the `v0.1.0`/`v0.1.1` builds, Round 1, the 26 register helpers, and the shadow header fix were active while the 7 Round 2 vector kernels fell back to lifted code under default host MXCSR (`0x1F80`); `main` fixes `tmnt1_ps.h` and its kernels so all 7 vector fast paths execute in real host mode.
 
 Rather than storing any lifted game code in Git, every optimization lives as clean-room GPL-3.0 headers, `.inc` snippets, and an idempotent patch script in [`lift/optimizations/`](lift/optimizations/) that [`build.py`](build.py) applies automatically right after Nimbus Lifter translates your own `GTFEA4` disc. Full before/after timings and equivalence proof details are documented in [`docs/OPTIMIZATIONS.md`](docs/OPTIMIZATIONS.md).
 
@@ -105,7 +105,7 @@ GameCube controllers and standard gamepads work out of the box.
 
 ## Building from Source
 
-See [`docs/BUILDING.md`](docs/BUILDING.md) for full build instructions using your own legally dumped `GTFEA4` disc. `build.py` lifts your disc with Nimbus Lifter and automatically runs `lift/optimizations/apply.py` to reproduce the `v0.1.0` optimized source tree.
+See [`docs/BUILDING.md`](docs/BUILDING.md) for full build instructions using your own legally dumped `GTFEA4` disc. `build.py` lifts your disc with Nimbus Lifter and automatically runs `lift/optimizations/apply.py` to apply the current post-lift optimizations onto your lifted source tree.
 
 | Path | What it is |
 | :--- | :--- |

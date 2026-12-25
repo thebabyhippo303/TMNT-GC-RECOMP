@@ -41,8 +41,8 @@ static __attribute__((noinline)) int tmnt1_idct(CPUState* ctx) {
         _MM_TRANSPOSE4_PS(g, h, x, y);
         const __m128 lo[4] = {a, b, d, e}, hi[4] = {g, h, x, y};
         for (int j = 0; j < 4; j++) {
-            _mm_storeu_si128((__m128i*)(w + 128 * i + 32 * j), t1_swap(_mm_castps_si128(lo[j])));
-            _mm_storeu_si128((__m128i*)(w + 128 * i + 32 * j + 16), t1_swap(_mm_castps_si128(hi[j])));
+            _mm_storeu_si128((__m128i*)(w + 128 * i + 32 * j), t1_swap(_mm_andnot_si128(t1_tiny(lo[j]), _mm_castps_si128(lo[j]))));
+            _mm_storeu_si128((__m128i*)(w + 128 * i + 32 * j + 16), t1_swap(_mm_andnot_si128(t1_tiny(hi[j]), _mm_castps_si128(hi[j]))));
         }
     }
     u8* const o = t1_ptr(out);

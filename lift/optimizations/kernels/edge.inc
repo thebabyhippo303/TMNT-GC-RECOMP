@@ -37,9 +37,11 @@ static __attribute__((noinline)) int tmnt1_edge_point(CPUState* ctx) {
     const __m128 vq = t1_xyz1(t1_swap(_mm_unpacklo_epi64(_mm_loadl_epi64((const __m128i*)t1_ptr(q)), _mm_cvtsi32_si128((int)__builtin_bswap32(mem_read32(ctx, q + 8u))))));
     const f32 K = t1_f32(mem_read32(ctx, r2 - 6516u));
     if (__builtin_expect(t1_any(_mm_or_si128(t1_odd(vp), t1_odd(vq))) || t1_odd1(K), 0)) return 0;
-    a = _mm_fmadd_ps(m.r[2], T1_DUP(vp, 2), _mm_fmadd_ps(m.r[1], T1_DUP(vp, 1), _mm_fmadd_ps(m.r[0], T1_DUP(vp, 0), m.r[3])));
-    const __m128 sum = _mm_add_ps(vp, vq);
-    b = _mm_fmadd_ps(m.r[2], T1_DUP(sum, 2), _mm_fmadd_ps(m.r[1], T1_DUP(sum, 1), _mm_fmadd_ps(m.r[0], T1_DUP(sum, 0), m.r[3])));
+    __m128i tiny = _mm_setzero_si128();
+    a = t1_chk(_mm_fmadd_ps(m.r[2], T1_DUP(vp, 2), t1_chk(_mm_fmadd_ps(m.r[1], T1_DUP(vp, 1), t1_chk(_mm_fmadd_ps(m.r[0], T1_DUP(vp, 0), m.r[3]), &tiny)), &tiny)), &tiny);
+    const __m128 sum = t1_chk(_mm_add_ps(vp, vq), &tiny);
+    b = t1_chk(_mm_fmadd_ps(m.r[2], T1_DUP(sum, 2), t1_chk(_mm_fmadd_ps(m.r[1], T1_DUP(sum, 1), t1_chk(_mm_fmadd_ps(m.r[0], T1_DUP(sum, 0), m.r[3]), &tiny)), &tiny)), &tiny);
+    if (__builtin_expect(t1_any(tiny), 0)) return 0;
     const f64 az = t1_lane(a, 2), bz = t1_lane(b, 2);
     if (__builtin_expect(az == 0.0 || bz == 0.0, 0)) return 0;                                       /* the divide's rules */
     f64 inv, f24, f28, n16, n20, dx, dy, t0, t1, len;

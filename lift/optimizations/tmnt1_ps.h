@@ -5,8 +5,8 @@
  * every instruction. Here every value is a single from the start: four lanes at a time give the same bits, because
  *   - add, sub and mul of singles in double, then rounded to single, is the single operation;
  *   - ps_madd rounds the exact a * c + b once to single, which is the host's fused single operation;
- *   - results that underflow become a signed zero in both (host flush mode, which follows FPSCR[NI]).
- * tmnt1_ps_ready() checks that mode. Inputs that are denormal, not finite or huge go to the lifted code, from the top of
+ *   - a denormal result of a fused step may round twice: it goes to the lifted code. Paired stores write denormals as zero.
+ * tmnt1_ps_ready() checks the modes. Inputs that are denormal, not finite or huge go to the lifted code, from the top of
  * the pass they appear in, so no NaN or overflow rule is needed here. Every way out leaves the lifted code's registers,
  * cycle count and pc. */
 #include "sagas_dc.h"
@@ -40,8 +40,10 @@ static inline __attribute__((always_inline)) void tmnt1_gprs(CPUState* ctx, u32 
 enum { T1P_NONE = -1, T1P_LIFTED = 0, T1P_LEFT = 1, T1P_DONE = 2 };   /* nothing done / go on in the lifted code / return / loop finished */
 
 T1P int tmnt1_ps_ready(const CPUState* ctx) {
-    /* FP on, round to nearest, and the host flushing denormals as FPSCR[NI] asks */
-    return (ctx->msr & 0x2000u) && (ctx->fpscr & 7u) == 4u && (_mm_getcsr() & 0xE040u) == 0x8040u;
+    /* FP on, round to nearest. The host either flushes denormals both ways or not at all: not at all is the game (the lifted
+       code sets FPSCR[NI] and leaves the host's own mode alone). A kernel must give the lifted result in both. */
+    const u32 csr = _mm_getcsr();
+    return (ctx->msr & 0x2000u) && (ctx->fpscr & 3u) == 0u && (csr & 0x6000u) == 0u && ((csr & 0x8040u) == 0u || (csr & 0x8040u) == 0x8040u);
 }
 T1P int tmnt1_ps_float(CPUState* ctx) { return cgps_float_load(ctx, 0, false) && cgps_float_store(ctx, 0, false); }
 T1P int t1_ram(u32 ea, u32 n) { return nimbus_ppc_ram_offset(ea) <= NIMBUS_FIXED_RAM_SIZE - n; }
@@ -63,6 +65,12 @@ T1P __m128i t1_odd(__m128 v) {
     return _mm_or_si128(_mm_cmpgt_epi32(mag, _mm_set1_epi32(0x537FFFFF)),
                         _mm_and_si128(_mm_cmpgt_epi32(_mm_set1_epi32(0x00800000), mag), _mm_cmpgt_epi32(mag, _mm_setzero_si128())));
 }
+/* denormal lanes only */
+T1P __m128i t1_tiny(__m128 v) {
+    const __m128i mag = _mm_and_si128(_mm_castps_si128(v), _mm_set1_epi32(0x7FFFFFFF));
+    return _mm_and_si128(_mm_cmpgt_epi32(_mm_set1_epi32(0x00800000), mag), _mm_cmpgt_epi32(mag, _mm_setzero_si128()));
+}
+T1P __m128 t1_chk(__m128 v, __m128i* tiny) { *tiny = _mm_or_si128(*tiny, t1_tiny(v)); return v; }
 T1P int t1_any(__m128i v) { return !_mm_testz_si128(v, v); }
 T1P int t1_odd1(f32 v) { return t1_any(t1_odd(_mm_set_ss(v))); }
 T1P void t1_store3(u8* p, __m128 v) {
@@ -127,9 +135,12 @@ static __attribute__((noinline, unused)) int tmnt1_points(CPUState* ctx) {
             if (i == 0) return T1P_LIFTED;                                                       /* nothing done yet */
             end = T1P_LIFTED; break;
         }
-        out = _mm_fmadd_ps(r0, T1_DUP(v, 0), r3);
-        out = _mm_fmadd_ps(r1, T1_DUP(v, 1), out);
-        out = _mm_fmadd_ps(r2, T1_DUP(v, 2), out);
+        const __m128 s0 = _mm_fmadd_ps(r0, T1_DUP(v, 0), r3), s1 = _mm_fmadd_ps(r1, T1_DUP(v, 1), s0), s2 = _mm_fmadd_ps(r2, T1_DUP(v, 2), s1);
+        if (__builtin_expect(t1_any(_mm_or_si128(_mm_or_si128(t1_tiny(s0), t1_tiny(s1)), t1_tiny(s2))), 0)) {
+            if (i == 0) return T1P_LIFTED;
+            end = T1P_LIFTED; break;
+        }
+        out = s2;
         s += 12;
         raw = t1_bits(s);                                                  /* the next vector is read before this one is written */
         t1_store3(d, out);
@@ -162,7 +173,9 @@ T1P int t1_point(const t1_matrix* m, u32 src, u32 dst, __m128i* next, __m128* ou
     const u8* const s = t1_ptr(src);
     const __m128 v = t1_xyz1(t1_bits(s));
     if (t1_any(t1_odd(v))) return 0;
-    *out = _mm_fmadd_ps(m->r[2], T1_DUP(v, 2), _mm_fmadd_ps(m->r[1], T1_DUP(v, 1), _mm_fmadd_ps(m->r[0], T1_DUP(v, 0), m->r[3])));
+    const __m128 s0 = _mm_fmadd_ps(m->r[0], T1_DUP(v, 0), m->r[3]), s1 = _mm_fmadd_ps(m->r[1], T1_DUP(v, 1), s0);
+    *out = _mm_fmadd_ps(m->r[2], T1_DUP(v, 2), s1);
+    if (t1_any(_mm_or_si128(_mm_or_si128(t1_tiny(s0), t1_tiny(s1)), t1_tiny(*out)))) return 0;
     *next = t1_bits(s + 12);
     t1_store3(t1_ptr(dst), *out);
     return 1;
@@ -251,28 +264,31 @@ static __attribute__((noinline, unused)) int tmnt1_skin(CPUState* ctx) {
             odd = _mm_or_si128(odd, _mm_or_si128(_mm_or_si128(t1_odd(c0), t1_odd(c1)), _mm_or_si128(t1_odd(c2), t1_odd(c3))));
         }
         if (__builtin_expect(t1_any(odd), 0)) { end = T1P_LIFTED; break; }
-        /* ---- this vertex is done here ---- */
-        w0 = v0; w1 = v1; w2 = v2; pos = p; nrm = q;
-        cr5 = two ? 4u : 2u; cr6 = v2 > 0.0f ? 4u : 2u;
-        a14 = mats + m0; a15 = mats + m1; a16 = mats + (two ? mc : m0);
+        /* ---- this vertex is done here (bail before committing if any step underflows to denormal) ---- */
         const __m128 px = T1_DUP(p, 0), py = T1_DUP(p, 1), pz = T1_DUP(p, 2), nx = T1_DUP(q, 0), ny = T1_DUP(q, 1), nz = T1_DUP(q, 2);
-#define T1_POS(r, s) _mm_fmadd_ps(r##2, pz, _mm_fmadd_ps(r##1, py, _mm_fmadd_ps(r##0, px, (s))))
-#define T1_NRM(r) _mm_fmadd_ps(r##2, nz, _mm_fmadd_ps(r##1, ny, _mm_mul_ps(r##0, nx)))
-        A0 = a0; A1 = a1; A2 = a2; B0 = b0; B1 = b1; B2 = b2; Q = b3;
-        P = T1_POS(a, a3); N = T1_NRM(a);
-        PS = _mm_mul_ps(P, _mm_set1_ps(v0)); NS = _mm_mul_ps(N, _mm_set1_ps(v0));
+        __m128i tiny = _mm_setzero_si128();
+#define T1_POS(r, s) t1_chk(_mm_fmadd_ps(r##2, pz, t1_chk(_mm_fmadd_ps(r##1, py, t1_chk(_mm_fmadd_ps(r##0, px, (s)), &tiny)), &tiny)), &tiny)
+#define T1_NRM(r) t1_chk(_mm_fmadd_ps(r##2, nz, t1_chk(_mm_fmadd_ps(r##1, ny, t1_chk(_mm_mul_ps(r##0, nx), &tiny)), &tiny)), &tiny)
+        __m128 A0_ = a0, A1_ = a1, A2_ = a2, Q_ = b3;
+        __m128 P_ = T1_POS(a, a3), N_ = T1_NRM(a);
+        __m128 PS_ = t1_chk(_mm_mul_ps(P_, _mm_set1_ps(v0)), &tiny), NS_ = t1_chk(_mm_mul_ps(N_, _mm_set1_ps(v0)), &tiny);
         s32 cost = 16 + 2 + 40 + 5 + 1 + (same ? 0 : 5);
         if (two) {
-            Q = T1_POS(b, b3); N = T1_NRM(b);
-            PS = _mm_fmadd_ps(Q, _mm_set1_ps(v1), PS); NS = _mm_fmadd_ps(N, _mm_set1_ps(v1), NS);
-            A0 = c0; A1 = c1; A2 = c2; P = c3;
+            Q_ = T1_POS(b, b3); N_ = T1_NRM(b);
+            PS_ = t1_chk(_mm_fmadd_ps(Q_, _mm_set1_ps(v1), PS_), &tiny); NS_ = t1_chk(_mm_fmadd_ps(N_, _mm_set1_ps(v1), NS_), &tiny);
+            A0_ = c0; A1_ = c1; A2_ = c2; P_ = c3;
             cost += 25;
             if (three) {
-                P = T1_POS(c, c3); N = T1_NRM(c);
-                PS = _mm_fmadd_ps(P, _mm_set1_ps(v2), PS); NS = _mm_fmadd_ps(N, _mm_set1_ps(v2), NS);
+                P_ = T1_POS(c, c3); N_ = T1_NRM(c);
+                PS_ = t1_chk(_mm_fmadd_ps(P_, _mm_set1_ps(v2), PS_), &tiny); NS_ = t1_chk(_mm_fmadd_ps(N_, _mm_set1_ps(v2), NS_), &tiny);
                 cost += 16;
             }
         }
+        if (__builtin_expect(t1_any(tiny), 0)) { end = T1P_LIFTED; break; }
+        w0 = v0; w1 = v1; w2 = v2; pos = p; nrm = q;
+        cr5 = two ? 4u : 2u; cr6 = v2 > 0.0f ? 4u : 2u;
+        a14 = mats + m0; a15 = mats + m1; a16 = mats + (two ? mc : m0);
+        A0 = A0_; A1 = A1_; A2 = A2_; B0 = b0; B1 = b1; B2 = b2; P = P_; Q = Q_; N = N_; PS = PS_; NS = NS_;
         if (plain) t1_store3(t1_ptr(op), PS);
         else for (int k = 0; k < 3; k++) nimbus_psq_store_value(ctx, op + ps * (u32)k, sp6, pout, (f64)t1_lane(PS, k));
         if (!same) {

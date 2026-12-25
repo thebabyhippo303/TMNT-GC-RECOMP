@@ -25,7 +25,9 @@ static __attribute__((noinline)) int tmnt1_light(CPUState* ctx) {
         if (dc <= -(s64)CG_LOOP_BUDGET) { end = T1P_LEFT; break; }
         const __m128 p = t1_xyz1(t1_bits(t1_ptr(src)));
         if (__builtin_expect(t1_any(t1_odd(p)), 0)) { dc += 3; end = T1P_LIFTED; break; }
-        v = p; d = _mm_sub_ps(light, p);
+        const __m128 d0 = _mm_sub_ps(light, p);
+        if (__builtin_expect(t1_any(t1_tiny(d0)), 0)) { dc += 3; end = T1P_LIFTED; break; }
+        v = p; d = d0;
         t1_store3(t1_ptr(dst + 12u * i), d);
         src += 12u; i++; dc -= 20;
     }
@@ -73,7 +75,8 @@ static __attribute__((noinline)) int tmnt1_faces(CPUState* ctx) {
         /* the two fused steps in double: one that lands halfway between two singles is the lifted code's (it notes that in FPSCR) */
         const f64 s1 = __builtin_fma((f64)t1_lane(x, 0), (f64)t1_lane(y, 0), (f64)t1_lane(m, 1));
         const f64 s2 = __builtin_fma((f64)t1_lane(x, 2), (f64)t1_lane(y, 2), (f64)(f32)s1);
-        if (__builtin_expect((ppc_f64_bits_(s1) & 0x1FFFFFFFu) == 0x10000000u || (ppc_f64_bits_(s2) & 0x1FFFFFFFu) == 0x10000000u, 0)) { dc += 3; end = T1P_LIFTED; break; }
+        if (__builtin_expect((ppc_f64_bits_(s1) & 0x1FFFFFFFu) == 0x10000000u || (ppc_f64_bits_(s2) & 0x1FFFFFFFu) == 0x10000000u ||
+                             t1_any(t1_tiny(_mm_set_ps(0.0f, (f32)s2, (f32)s1, t1_lane(m, 1)))), 0)) { dc += 3; end = T1P_LIFTED; break; }
         a = x; b = y; vi = w;
         dot = (f32)s2;
         const u32 k = dot < lim ? 8u : dot > lim ? 4u : 2u;

@@ -6,7 +6,9 @@ During `v0.1.0` bring-up, hot CPU functions in *Teenage Mutant Ninja Turtles* (2
 
 To keep the repository 100% reproducible from a legally dumped USA `GTFEA4` disc — with **zero game code or lifted output stored in Git** — every optimization lives cleanly under [`lift/optimizations/`](../lift/optimizations/) under **GPL-3.0-only** (`SPDX-License-Identifier: GPL-3.0-only`) and is applied automatically by [`build.py`](../build.py) immediately after Nimbus Lifter translates `source/` from your disc.
 
-Running `lift/optimizations/apply.py` on a clean stock Nimbus Lifter (`3afce85`) lift of `GTFEA4` reproduces the exact optimized source tree used for `v0.1.0` (8,822 files, including updated `SOURCE-SHA256SUMS`).
+Running `lift/optimizations/apply.py` on a clean stock Nimbus Lifter (`3afce85`) lift of `GTFEA4` reproduces the current optimized source tree (8,822 files, including updated `SOURCE-SHA256SUMS`).
+
+> **Note on `v0.1.0` / `v0.1.1` vs `main`:** In the shipped `v0.1.0` and `v0.1.1` releases, Round 1 (CRI Sofdec YCbCr → RGBA8, poll loop, OS helpers, byte-copy loops, indirect dispatch), the 26 `_savegpr`/`_restgpr` helpers, and the `NIMBUS_OWN_DRAWS` shadow header fix were active, while the 7 Round 2 paired-single vector kernels (`801E1644`, `8020916C`, `8020B63C`, `8020B7FC`, `801A5CA0`, `801B2750`, `801B2358`) fell back to unmodified lifted code because `tmnt1_ps_ready()` checked for host MXCSR FTZ+DAZ (`0x8040`) instead of the default host MXCSR (`0x1F80`). On `main`, `tmnt1_ps_ready()` accepts default host MXCSR (`0x1F80`) as well as flush mode (`0x8040`), with denormal guards/flushes in `tmnt1_ps.h`, `edge.inc`, `loops.inc`, and `idct.inc` so all 7 vector kernels run in real host mode while remaining bit-identical to the lifted code.
 
 ## What `lift/optimizations/apply.py` applies
 
@@ -38,9 +40,9 @@ Running `lift/optimizations/apply.py` on a clean stock Nimbus Lifter (`3afce85`)
 
 ## Verification & Microbenchmarks
 
-Timed function-by-function against unmodified lifted code (`clang-20 -O2 -mfma`, interleaved on Ryzen 5825U) and verified for exact register, memory, cycle downcount, exit PC, and MMIO read equivalence:
+Timed function-by-function against unmodified lifted code (`clang-20 -O2 -mfma`, interleaved on an idle Ryzen 5825U under real host MXCSR `0x1F80`) and verified for exact register, memory, cycle downcount, exit PC, and MMIO read equivalence:
 - **Round 1:** 469,686 comparison cases, **0 differences**; 27/27 deliberately mutated negative tests caught.
-- **Round 2:** 60,000 comparison cases per function, **0 differences**; 16/16 deliberately mutated negative tests caught.
+- **Round 2 (real host mode `0x1F80` + flush mode `0x8040`):** 160,000 comparison cases (20,000 per function / 22,045,181 slices, including denormal-boundary stress inputs), **0 differences**; every vector kernel verified active in real host mode `0x1F80`; 20/20 deliberately mutated negative tests caught (including real-mode usage and denormal guards).
 - **Shadow header (`8020B7FC`, `8020C8B8`):** 2,000/2,000 and 207,200/207,200 strips emitted as typed draws (0 raw bytes, 20,000 random draw programs, 0 mismatches).
 
 | Symbol | Role | Stock lifted | Optimized |
@@ -54,11 +56,11 @@ Timed function-by-function against unmodified lifted code (`clang-20 -O2 -mfma`,
 | `func_80152720` | `OSGetTime` | 8.1 ns | **3.4 ns** |
 | `func_8014EFE0` / `F008` | `OSDisableInterrupts` / `OSRestoreInterrupts` | 4.4 / 4.7 ns | **3.3 / 4.2 ns** |
 | `sagas_dispatch` | Indirect call dispatcher | 7.1 ns | **5.0 ns** |
-| `func_801E1644` | Matrix point transform | 6.7 µs | **0.48 µs** |
-| `func_8020916C` | 3-bone vertex skinning | 13.4 µs | **2.9 µs** |
-| `func_8020B63C` | Shadow outline point | 0.64 µs | **0.24 µs** |
-| `func_8020B7FC` | Shadow outline (three loops) | 58 µs | **28 µs** |
-| `func_801A5CA0` | Movie inverse transform (IDCT) | 3.9 µs | **0.61 µs** |
-| `func_801B2750` | Movie block writer | 4.3 µs | **0.20 µs** |
-| `func_801B2358` | Movie averaging block writer | 8.7 µs | **0.76 µs** |
-| `80176AA8..B24` (26) | `_savegpr_N` / `_restgpr_N` helpers | 0.22 µs | **0.09 µs** |
+| `func_801E1644` | Matrix point transform (real mode `0x1F80`) | 5.93 µs | **0.69 µs** |
+| `func_8020916C` | 3-bone vertex skinning (real mode `0x1F80`) | 12.03 µs | **5.10 µs** |
+| `func_8020B63C` | Shadow outline point (real mode `0x1F80`) | 0.58 µs | **0.22 µs** |
+| `func_8020B7FC` | Shadow outline — three loops (real mode `0x1F80`) | 51.47 µs | **24.87 µs** |
+| `func_801A5CA0` | Movie inverse transform / IDCT (real mode `0x1F80`) | 3.36 µs | **0.58 µs** |
+| `func_801B2750` | Movie block writer (real mode `0x1F80`) | 3.85 µs | **0.16 µs** |
+| `func_801B2358` | Movie averaging block writer (real mode `0x1F80`) | 8.01 µs | **0.68 µs** |
+| `80176AA8..B24` (26) | `_savegpr_N` / `_restgpr_N` helpers | 0.21 µs | **0.12 µs** |
