@@ -1,8 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name" translatable="false">Teenage Mutant Ninja Turtles</string>
-  <string name="app_version" translatable="false">0.1.0</string>
-  <string name="app_title" translatable="false">Teenage Mutant Ninja Turtles</string>
-  <string name="app_slug" translatable="false">teenage-mutant-ninja-turtles-gtfea4</string>
+  <string name="shader_seed_digest" translatable="false" />
+  <string name="eop_version" translatable="false">v0.1.24</string>
+  <string name="kami_version" translatable="false">main @ 5edcd97</string>
   <string-array name="game_ids" translatable="false">
     <item>GTFEA4</item>
   </string-array>

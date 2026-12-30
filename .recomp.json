@@ -7,7 +7,7 @@
     "region": "USA",
     "serial": "GTFEA4"
   },
-  "project": "Teenage Mutant Ninja Turtles (2003) Recomp",
+  "project": "Teenage Mutant Ninja Turtles Recomp",
   "status": "in-progress",
   "targets": [
     "Linux",
@@ -19,5 +19,5 @@
     "Kami-No-Shinden",
     "Eye of Providence"
   ],
-  "approach": "Ahead-of-time static recompilation of the game's PowerPC code to C with clean-room GPL-3.0 post-lift native kernels, a native host, and a Vulkan renderer"
+  "approach": "Ahead-of-time static recompilation of the game's PowerPC code to C, with a native host and a Vulkan renderer"
 }

@@ -9,11 +9,11 @@
 150-200+ FPS Intel arc integrated graphics. 90 on RP5
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
-[![Release: v0.1.1](https://img.shields.io/badge/Release-v0.1.1%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/tag/v0.1.1)
+[![Release: v0.1.2](https://img.shields.io/badge/Release-v0.1.2%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/tag/v0.1.2)
 [![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#quick-start)
 [![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%205edcd97-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
-[![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%203afce85-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
-[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.21-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
+[![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%2066c75eb-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
+[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.24-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
 [![Visit nimbusrecomp.org](https://img.shields.io/badge/web-nimbusrecomp.org-ff69b4.svg)](https://nimbusrecomp.org)
 
 </div>
@@ -24,16 +24,16 @@
 
 ---
 
-## Built with Recomp Die Press
+## Standalone Single-File Releases
 
-This standalone release was produced with **Recomp Die Press**, TNRP's streamlined single-file port packaging system for **Linux x86-64 (`.run`)**, **Windows x64 (`.exe`)**, and **Android arm64 (`.apk`)**.
+This standalone release was built as a streamlined single-file port packaging system for **Linux x86-64 (`.run`)**, **Windows x64 (`.exe`)**, and **Android arm64 (`.apk`)**.
 
 - **More efficient & lightweight:** each game ships as one self-contained standalone launcher instead of a full multi-console hub, with direct intake for `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` discs.
 - **Pre-built Aurora shader warmup:** ships with a verified initial Aurora shader pipeline table (`initial_pipeline_cache.db`, **55 pipelines**) precompiled at startup so shaders warm up before gameplay begins, while any unseen shaders still compile seamlessly on demand.
-- **Same-day upgrades across every port:** because every Recomp Die Press title shares the same pipeline, once shader tooling or any new host, renderer, or launcher feature is integrated, **all Recomp Die Press ports can be re-pressed in a single day** so every game receives the update together.
+- **Same-day upgrades across every port:** because every title shares the same open packaging pipeline, once shader tooling or any new host, renderer, or launcher feature is integrated, **all ports can be updated together quickly** so every game receives the update together.
 
-**Ports built with Recomp Die Press:**
-[Beyblade VForce: Super Tournament Battle](https://github.com/thebabyhippo303/BeyBlade-VForce-GameCube-Recomp) (`GBTE70`) · [Darkened Skye](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up) (`GDQE7L`) · [Finding Nemo](https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup) (`GNEE78`) · [Disney-Pixar Cars](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup) (`GKJE78`) · [Hello Kitty Roller Rescue](https://github.com/thebabyhippo303/Hello-Kitty-Roller-Rescue-GC-Recomp) (`GH6EAF`) · [TMNT 3: Mutant Nightmare](https://github.com/thebabyhippo303/TMNT3-GC-RECOMP) (`G3QEA4`) · [Samurai Jack: The Shadow of Aku](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp) (`GJCE8P`) · [BIONICLE Heroes](https://github.com/thebabyhippo303/Bionicle-heros-recomp) (`GVHE4F`) · [Power Rangers: Dino Thunder](https://github.com/thebabyhippo303/Power-Rangers-Dino-Thunder-Recomp) (`GRUE78`) · [BIONICLE](https://github.com/thebabyhippo303/Bionicle-GC-Recomp) (`GVOE69`) · [Teenage Mutant Ninja Turtles (2003)](https://github.com/thebabyhippo303/TMNT-GC-RECOMP) (`GTFEA4`) · [Battalion Wars](https://github.com/thebabyhippo303/Batallion-Wars-recomp) (`G8WE01`) · [Army Men: RTS](https://github.com/thebabyhippo303/Army-Men-RTS-Recomp-) (`GARE5H`) · [Dragon Ball Z: Sagas, Budokai & Budokai 2](https://github.com/thebabyhippo303/SAGAS-BK-BK2-RECOMP-Rebuilt-on-the-new-Dev-Stack-to-feed-the-other-ports-made-with-it-) (`GZEE70`/`GD7E70`/`GZ3E70`) · **[TNRP GameCube Vault](https://github.com/thebabyhippo303/TNRP-GameCube-Vault)** (all 16 games in one package)
+**Related standalone GameCube ports:**
+[Beyblade VForce: Super Tournament Battle](https://github.com/thebabyhippo303/BeyBlade-VForce-GameCube-Recomp) (`GBTE70`) · [Darkened Skye](https://github.com/thebabyhippo303/Darkened-Sky-Recomp) (`GDQE7L`) · [Finding Nemo](https://github.com/thebabyhippo303/Finding-Nemo-Recomp) (`GNEE78`) · [Disney-Pixar Cars](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup) (`GKJE78`) · [Hello Kitty Roller Rescue](https://github.com/thebabyhippo303/Hello-Kitty-Roller-Rescue-GC-Recomp) (`GH6EAF`) · [TMNT 3: Mutant Nightmare](https://github.com/thebabyhippo303/TMNT3-GC-RECOMP) (`G3QEA4`) · [Samurai Jack: The Shadow of Aku](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp) (`GJCE8P`) · [BIONICLE Heroes](https://github.com/thebabyhippo303/Bionicle-heros-recomp) (`GVHE4F`) · [Power Rangers: Dino Thunder](https://github.com/thebabyhippo303/Power-Rangers-Dino-Thunder-Recomp) (`GRUE78`) · [BIONICLE](https://github.com/thebabyhippo303/Bionicle-GC-Recomp) (`GVOE69`) · [Teenage Mutant Ninja Turtles (2003)](https://github.com/thebabyhippo303/TMNT-GC-RECOMP) (`GTFEA4`) · [Battalion Wars](https://github.com/thebabyhippo303/Batallion-Wars-recomp) (`G8WE01`) · [Army Men: RTS](https://github.com/thebabyhippo303/Army-Men-RTS-Recomp-) (`GARE5H`) · [Godzilla: Destroy All Monsters Melee](https://github.com/thebabyhippo303/Godzilla-KOAM-GC-Recomp) (`GZDE70`) · [Harvest Moon: A Wonderful Life](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP) (`GYWEE9`) · [TMNT 2: Battle Nexus](https://github.com/thebabyhippo303/TMNT2-GC-RECOMP) (`GNIEA4`) · [Dragon Ball Z: Sagas, Budokai & Budokai 2](https://github.com/thebabyhippo303/SAGAS-BK-BK2-RECOMP-Rebuilt-on-the-new-Dev-Stack-to-feed-the-other-ports-made-with-it-) (`GZEE70`/`GD7E70`/`GZ3E70`) · **[TNRP GameCube Vault](https://github.com/thebabyhippo303/TNRP-GameCube-Vault)** (all 19 games in one package)
 
 ---
 
@@ -41,50 +41,59 @@ A native static-recompilation port of **Teenage Mutant Ninja Turtles** (2003, Ga
 
 > **No game code or assets are in this repository or in any release.** You must supply your own legally dumped disc of the USA release (`GTFEA4`). The launcher checks the game ID and `main.dol` SHA-256 (`4ee8c5ed…0207`) before launching.
 
-[Quick Start](#quick-start) · [What's in v0.1.1](#whats-in-v011) · [Post-Lift Kernel Optimizations](#post-lift-kernel-optimizations) · [Controls & Hotkeys](#controls--hotkeys) · [Building from Source](#building-from-source) · [License & Provenance](#license--provenance)
+[Quick Start](#quick-start) · [What's in v0.1.2](#whats-in-v012) · [Post-Lift Kernel Optimizations](#post-lift-kernel-optimizations) · [Controls & Hotkeys](#controls--hotkeys) · [Building from Source](#building-from-source) · [License & Provenance](#license--provenance)
 
 ---
 
 ## Quick Start
 
-### Prebuilt Launchers ([`v0.1.1` on Releases](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/tag/v0.1.1))
+### Prebuilt Launchers ([`v0.1.2` on Releases](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/tag/v0.1.2))
 
 Download the standalone launcher for your platform, open it, pick your legally dumped USA `GTFEA4` disc, and press **Play** — no coding or build toolchain required.
 
-| Platform | Download (`v0.1.1`) | Size | How to run |
+| Platform | Download (`v0.1.2`) | Size | How to run |
 | :--- | :--- | ---: | :--- |
-| **Linux x86-64** | [`teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run`](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/download/v0.1.1/teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run) | 107.5 MiB | `chmod +x teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run && ./teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run` |
-| **Windows x64** | [`teenage-mutant-ninja-turtles-gtfea4-windows-x86_64.exe`](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/download/v0.1.1/teenage-mutant-ninja-turtles-gtfea4-windows-x86_64.exe) | 94.3 MiB | Double-click to launch |
-| **Android arm64** | [`teenage-mutant-ninja-turtles-gtfea4-android-arm64.apk`](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/download/v0.1.1/teenage-mutant-ninja-turtles-gtfea4-android-arm64.apk) | 94.6 MiB | Install APK, choose your disc, and tap **Play** |
-| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/download/v0.1.1/SHA256SUMS) | — | Verify download integrity |
+| **Linux x86-64** | [`teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run`](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/download/v0.1.2/teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run) | 116.4 MiB | `chmod +x teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run && ./teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run` |
+| **Windows x64** | [`teenage-mutant-ninja-turtles-gtfea4-windows-x86_64.exe`](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/download/v0.1.2/teenage-mutant-ninja-turtles-gtfea4-windows-x86_64.exe) | 66.6 MiB | Double-click to launch |
+| **Android arm64** | [`teenage-mutant-ninja-turtles-gtfea4-android-arm64.apk`](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/download/v0.1.2/teenage-mutant-ninja-turtles-gtfea4-android-arm64.apk) | 102.7 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/TMNT-GC-RECOMP/releases/download/v0.1.2/SHA256SUMS) | — | Verify download integrity |
 
 **Supported disc formats:** `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` (including multi-part `.rar` archives on desktop).
 
 ---
 
-## What's in `v0.1.1`
+## Real-Time AI (A.P.I.S)
+
+Eye of Providence `v0.1.24` integrates **[A.P.I.S — Asynchronous Pyramid Inference Shaders](https://github.com/thebabyhippo303/A.P.I.S-Asynchronous-Pyramid-Inference-Shaders)** for zero-stall real-time 4× texture upscaling directly on the GPU:
+
+- **APIS Scout V2.1 (4×):** lightweight embedded real-time upscaler (~380K folded FP16 parameters) tailored for handhelds, iGPUs, and everyday GPUs.
+- **APIS Worker V2 (4×):** higher-quality embedded real-time upscaler (~4.09M folded FP16 parameters) tailored for discrete GPUs.
+- **Async off-thread compute & HD-pack lock:** runs on a dedicated worker thread and secondary GPU device so gameplay holds target frame rate without stalls. Press **`F9`** (or open **`F1` → AI**) to cycle **Off → Scout V2.1 → Worker V2 → Off**. When an HD texture pack is loaded, live AI locks off automatically (`Off (HD pack loaded)`).
+- **Alpha & format accuracy:** preserves specular/matte alpha masks, dual-IA8 alpha pairing, tiled Wrap/Mirror borders, and skips streaming FMV frames cleanly. See the [A.P.I.S repository](https://github.com/thebabyhippo303/A.P.I.S-Asynchronous-Pyramid-Inference-Shaders) for architecture details, visual comparisons, the technical write-up, and Pack Forge releases.
+
+## What's in `v0.1.2`
 
 - **Three platforms out of the box:** standalone packages for **Linux x86-64**, **Windows x64**, and **Android arm64**.
 - **Measured performance:** **135 FPS mean (69 FPS 1% low, 0 slow seconds)** in 3D gameplay and **253–427 FPS** in menus on integrated Intel Arc graphics.
-- **Vulkan rendering (1×–6×):** Powered by [Eye of Providence `v0.1.21`](https://github.com/thebabyhippo303/eye-of-providence) with configurable internal resolution scaling, VSync, fullscreen, performance overlay (`F3`), and in-game menu (`F1`).
-- **Hand-written native kernels:** Clean-room GPL-3.0 fast paths for the CRI Sofdec movie decoder (~21× faster YCbCr → RGBA8 tile conversion), reset/DVD poll loop, OS helpers, byte-copy loops, indirect dispatch, 26 `_savegpr`/`_restgpr` helpers, and `NIMBUS_OWN_DRAWS` + scope-exit draw lifting for the game's direct shadow draw headers. *(Note: the 7 Round 2 paired-single vector kernels — 3-bone skinning, matrix point transforms, shadow outlines, and movie IDCT/block writers — fell back to lifted code in the `v0.1.0`/`v0.1.1` release builds due to an MXCSR flush-mode check; that check is fixed on `main` in `lift/optimizations/` for source builds and future releases.)*
+- **Vulkan rendering (1×–6×):** Powered by [Eye of Providence `v0.1.24`](https://github.com/thebabyhippo303/eye-of-providence) with configurable internal resolution scaling, VSync, fullscreen, performance overlay (`F3`), and in-game menu (`F1`).
+- **Hand-written native kernels:** Clean-room GPL-3.0 fast paths for the CRI Sofdec movie decoder (~21× faster YCbCr → RGBA8 tile conversion), reset/DVD poll loop, OS helpers, byte-copy loops, indirect dispatch, 26 `_savegpr`/`_restgpr` helpers, and `NIMBUS_OWN_DRAWS` + scope-exit draw lifting for the game's direct shadow draw headers. *(Note: the 7 Round 2 paired-single vector kernels — 3-bone skinning, matrix point transforms, shadow outlines, and movie IDCT/block writers — fell back to lifted code in the `v0.1.0`/`v0.1.2` release builds due to an MXCSR flush-mode check; that check is fixed on `main` in `lift/optimizations/` for source builds and future releases.)*
 - **Memory card timing fix (`Kami-No-Shinden 5edcd97`):** EXI memory card DMA transfers take realistic bus duration so saves load and save reliably past the memory card screen.
 - **Saves & save states:** Memory card saves and full-state save/load (`F5` / `F7` and `F1` menu).
 - **HD texture packs:** Load custom texture packs directly through the launcher.
 
-### Release Stack (`v0.1.1`)
+### Release Stack (`v0.1.2`)
 
 | Component | Source | Revision |
 | :--- | :--- | :--- |
 | Host | [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) | `main @ 5edcd97` |
-| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.21` |
-| Translator | [Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter) | `main @ 5edcd97` |
+| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.24` |
+| Translator | [Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter) | `main @ 66c75eb` |
 
 ---
 
 ## Post-Lift Kernel Optimizations
 
-This repository includes two rounds of clean-room, GPL-3.0-licensed hand-written C fast-path kernels applied after the stock Nimbus Lifter translation pass (4 added headers and 46 patched files across movie decode, shadow outlines, 3-bone skinning, matrix transforms, 26 register save/restore helpers, OS/copy/poll-loop helpers, indirect dispatch, and `NIMBUS_OWN_DRAWS` shadow draw lifting). In the `v0.1.0`/`v0.1.1` builds, Round 1, the 26 register helpers, and the shadow header fix were active while the 7 Round 2 vector kernels fell back to lifted code under default host MXCSR (`0x1F80`); `main` fixes `tmnt1_ps.h` and its kernels so all 7 vector fast paths execute in real host mode.
+This repository includes two rounds of clean-room, GPL-3.0-licensed hand-written C fast-path kernels applied after the stock Nimbus Lifter translation pass (4 added headers and 46 patched files across movie decode, shadow outlines, 3-bone skinning, matrix transforms, 26 register save/restore helpers, OS/copy/poll-loop helpers, indirect dispatch, and `NIMBUS_OWN_DRAWS` shadow draw lifting). In the `v0.1.0`/`v0.1.2` builds, Round 1, the 26 register helpers, and the shadow header fix were active while the 7 Round 2 vector kernels fell back to lifted code under default host MXCSR (`0x1F80`); `main` fixes `tmnt1_ps.h` and its kernels so all 7 vector fast paths execute in real host mode.
 
 Rather than storing any lifted game code in Git, every optimization lives as clean-room GPL-3.0 headers, `.inc` snippets, and an idempotent patch script in [`lift/optimizations/`](lift/optimizations/) that [`build.py`](build.py) applies automatically right after Nimbus Lifter translates your own `GTFEA4` disc. Full before/after timings and equivalence proof details are documented in [`docs/OPTIMIZATIONS.md`](docs/OPTIMIZATIONS.md).
 
@@ -115,7 +124,7 @@ See [`docs/BUILDING.md`](docs/BUILDING.md) for full build instructions using you
 | `launcher/` | Desktop launcher source for Linux and Windows |
 | `android/` | Android application source |
 | `packaging/`, `tools/` | Single-file packaging scripts |
-| `versions.json` | Exact upstream revisions used for `v0.1.1` |
+| `versions.json` | Exact upstream revisions used for `v0.1.2` |
 
 ---
 

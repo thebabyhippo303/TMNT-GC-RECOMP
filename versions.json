@@ -7,19 +7,19 @@
   },
   "renderer": {
     "repo": "thebabyhippo303/eye-of-providence",
-    "version": "v0.1.21",
+    "version": "v0.1.24",
     "assets": {
       "linux": {
-        "name": "eye-of-providence-0.1.21-linux-x86_64.tar.gz",
-        "sha256": "2551a020548d026fefdcdaf93ebf3a9ae80ef3b51b33630001e7fc70272f46fe"
+        "name": "eye-of-providence-0.1.24-linux-x86_64.tar.gz",
+        "sha256": "cfdc946b5767a32d8a50c8471d77f04cddc30eba4ecf62bb8b330999df0aea16"
       },
       "windows": {
-        "name": "eye-of-providence-0.1.21-windows-x86_64.zip",
-        "sha256": "452f2fc1fb8403a6d357df50ded9d2469e94990e5f75ea3dce490770827756c3"
+        "name": "eye-of-providence-0.1.24-windows-x86_64.zip",
+        "sha256": "91e061f2591fb9e3bc6cb97cb5113928bfacc4f9535325daf13abd11f168815c"
       },
       "android": {
-        "name": "eye-of-providence-0.1.21-android-arm64.zip",
-        "sha256": "7cc1b63bfff7eee197c1737740895d88caea48b65997308823ec29d531c84d23"
+        "name": "eye-of-providence-0.1.24-android-arm64.zip",
+        "sha256": "2028d390467efc2b1c3e6411e8460186775903bd9e9da5b48682767dbc03ab09"
       }
     },
     "asset_patterns": {
@@ -30,9 +30,9 @@
   },
   "lifter": {
     "repo": "thebabyhippo303/Nimbus-Lifter",
-    "version": "main @ 3afce85",
-    "commit": "3afce85e80091062fe991789825548c9d95c1408",
-    "tree_sha256": "fd715e95db50805ba08b13de13f712f26b282b7da99d4f6f3de865f0dab344d7"
+    "version": "main @ 66c75eb",
+    "commit": "66c75eb4c045be1be1324e05ce33ac24fa9ce8c0",
+    "tree_sha256": "d6c78b24e7d900e8f44f41f2d56e2a907e8b053fb0c315377954644ce31367e3"
   },
   "sdl3": {
     "version": "3.4.10",
