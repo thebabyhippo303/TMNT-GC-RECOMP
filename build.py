@@ -395,6 +395,10 @@ def lift(game: dict, disc: Path, released: bool, jobs: int) -> Path:
             run([exe, "--target", "gc", "--input", disc, "--out", out, "--profile", profile, "--jobs", jobs, *game["lift"]["options"]])
     if json.loads((out / "result.json").read_text()).get("status") != "emitted" or not (out / "source/build.json").is_file():
         raise BuildError("the lifter finished without the game's C code")
+    opt_apply = ROOT / game["lift"]["folder"] / "optimizations" / "apply.py"
+    if opt_apply.is_file():
+        say(f"Applying post-lift kernel optimizations for {game['title']}…")
+        run([sys.executable, opt_apply, out / "source"])
     stamp.write_text(json.dumps(key))
     return out
 
