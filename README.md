@@ -22,6 +22,8 @@
 
 > **Playability Status:** Mostly playable according to DecompBuddy standards. A finished playthrough has not been completed yet.
 
+> **Android Touch Controls:** On-screen touch controls are available in every game on Android, and always have been.
+
 ---
 
 ## Standalone Single-File Releases
