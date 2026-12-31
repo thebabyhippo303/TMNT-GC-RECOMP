@@ -6,13 +6,13 @@
 
 `build.py` checks the game ID and `main.dol` before it uses a disc.
 
-## Finished programs, version 0.1.2
+## Finished programs, version 0.1.3
 
 | System | File | SHA-256 |
 | :--- | :--- | :--- |
-| Linux x86-64 | `teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run` | `a7d0f098887ed9bf36031c41cd5789e859f42cbef7773f80c35d50dd1c785a05` |
-| Windows x64 | `teenage-mutant-ninja-turtles-gtfea4-windows-x86_64.exe` | `d7326b918e79cff530fc0725df29fc05db780e14a19c868397a49c6605d8d35e` |
-| Android arm64 | `teenage-mutant-ninja-turtles-gtfea4-android-arm64.apk` | `03c07917a45a0fb47d617eaacad66c227409f697edbec0608a7024089c6a1d88` |
+| Linux x86-64 | `teenage-mutant-ninja-turtles-gtfea4-linux-x86_64.run` | `ebc5844a59fa827956d26898828d5b959300aabaf2a9564b04b84b26e8d841b7` |
+| Windows x64 | `teenage-mutant-ninja-turtles-gtfea4-windows-x86_64.exe` | `c46d6c50518a99623f3e31a7c674035182846333587a073f836c56b536a62c70` |
+| Android arm64 | `teenage-mutant-ninja-turtles-gtfea4-android-arm64.apk` | `6b2ecdb4583693dd4857be9e1bcc742396445646aa87aaaba39ef93a7ef1b37d` |
 
 These record how the programs were made. They don't say how far the game has been played.
 
@@ -20,8 +20,8 @@ These record how the programs were made. They don't say how far the game has bee
 
 | Part | Source | Revision |
 | :--- | :--- | :--- |
-| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `5edcd97a8040bb4d02544514998df20b15785244` |
-| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.24` |
+| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `6d4b5437bf5b5f779dc0931b54af9e8170af176b` |
+| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.26` |
 | Lifter | https://github.com/thebabyhippo303/Nimbus-Lifter | `66c75eb4c045be1be1324e05ce33ac24fa9ce8c0` |
 | SDL 3.4.10 | https://github.com/libsdl-org/SDL | `12b34280415ec8418c864408b93d008a20a6530687ee613d60bfbd20411f2785` (archive SHA-256) |
 
